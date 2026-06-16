@@ -225,17 +225,21 @@ class VisitorOut(BaseModel):
     id: int
     community_id: int
     house_id: int
+    applicant_id: Optional[int] = None
     visitor_name: str
     visitor_phone: Optional[str] = None
     visitor_id_card: Optional[str] = None
     visit_date: datetime
-    visit_purpose: Optional[str] = None
+    visit_purpose: str
+    rejection_reason: Optional[str] = None
     status: str
     checked_in_at: Optional[datetime] = None
     checked_out_at: Optional[datetime] = None
     created_at: datetime
+    updated_at: Optional[datetime] = None
     community: Optional[CommunityOut] = None
     house: Optional[HouseOut] = None
+    applicant: Optional[UserOut] = None
 
     class Config:
         from_attributes = True
@@ -247,6 +251,18 @@ class VisitorCreate(BaseModel):
     visitor_phone: Optional[str] = None
     visitor_id_card: Optional[str] = None
     visit_date: datetime
+    visit_purpose: str
+
+class VisitorReject(BaseModel):
+    rejection_reason: str
+
+class VisitorResubmit(BaseModel):
+    community_id: Optional[int] = None
+    house_id: Optional[int] = None
+    visitor_name: Optional[str] = None
+    visitor_phone: Optional[str] = None
+    visitor_id_card: Optional[str] = None
+    visit_date: Optional[datetime] = None
     visit_purpose: Optional[str] = None
 
 class DashboardStats(BaseModel):

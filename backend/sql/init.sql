@@ -123,17 +123,21 @@ CREATE TABLE IF NOT EXISTS visitors (
     id INT AUTO_INCREMENT PRIMARY KEY,
     community_id INT NOT NULL,
     house_id INT NOT NULL,
+    applicant_id INT,
     visitor_name VARCHAR(50) NOT NULL,
     visitor_phone VARCHAR(20),
     visitor_id_card VARCHAR(30),
     visit_date DATETIME NOT NULL,
-    visit_purpose VARCHAR(100),
-    status ENUM('pending','approved','rejected','checked_in','checked_out') DEFAULT 'pending',
+    visit_purpose VARCHAR(100) NOT NULL,
+    rejection_reason VARCHAR(255),
+    status ENUM('pending','approved','rejected','cancelled','checked_in','checked_out') DEFAULT 'pending',
     checked_in_at DATETIME,
     checked_out_at DATETIME,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (community_id) REFERENCES communities(id),
-    FOREIGN KEY (house_id) REFERENCES houses(id)
+    FOREIGN KEY (house_id) REFERENCES houses(id),
+    FOREIGN KEY (applicant_id) REFERENCES users(id)
 );
 
 INSERT INTO users (username, password_hash, real_name, phone, role) VALUES
@@ -186,7 +190,7 @@ INSERT INTO announcements (community_id, title, content, is_top) VALUES
 (1, '电梯维护保养公告', '6月15日上午9:00-11:00对1号楼电梯进行保养，请业主合理安排出行。', FALSE),
 (2, '垃圾分类投放点调整通知', '自6月10日起，B栋垃圾分类投放点调整至地下车库入口处。', FALSE);
 
-INSERT INTO visitors (community_id, house_id, visitor_name, visitor_phone, visit_date, visit_purpose, status) VALUES
-(1, 1, '张小明', '13800139001', '2024-06-08 14:00:00', '探亲', 'approved'),
-(1, 2, '李小红', '13800139002', '2024-06-08 16:00:00', '送货', 'pending'),
-(2, 6, '王师傅', '13800139003', '2024-06-08 10:00:00', '维修', 'checked_in');
+INSERT INTO visitors (community_id, house_id, applicant_id, visitor_name, visitor_phone, visit_date, visit_purpose, status) VALUES
+(1, 1, 1, '张小明', '13800139001', '2024-06-08 14:00:00', '探亲', 'approved'),
+(1, 2, 1, '李小红', '13800139002', '2024-06-08 16:00:00', '送货', 'pending'),
+(2, 6, 1, '王师傅', '13800139003', '2024-06-08 10:00:00', '维修', 'checked_in');

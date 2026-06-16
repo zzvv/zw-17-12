@@ -25,6 +25,7 @@ class VisitorStatus(str, enum.Enum):
     PENDING = "pending"
     APPROVED = "approved"
     REJECTED = "rejected"
+    CANCELLED = "cancelled"
     CHECKED_IN = "checked_in"
     CHECKED_OUT = "checked_out"
 
@@ -153,14 +154,18 @@ class Visitor(Base):
     id = Column(Integer, primary_key=True, index=True)
     community_id = Column(Integer, ForeignKey("communities.id"), nullable=False)
     house_id = Column(Integer, ForeignKey("houses.id"), nullable=False)
+    applicant_id = Column(Integer, ForeignKey("users.id"))
     visitor_name = Column(String(50), nullable=False)
     visitor_phone = Column(String(20))
     visitor_id_card = Column(String(30))
     visit_date = Column(DateTime, nullable=False)
-    visit_purpose = Column(String(100))
+    visit_purpose = Column(String(100), nullable=False)
+    rejection_reason = Column(String(255))
     status = Column(Enum(VisitorStatus), default=VisitorStatus.PENDING)
     checked_in_at = Column(DateTime)
     checked_out_at = Column(DateTime)
     created_at = Column(DateTime, server_default=func.now())
+    updated_at = Column(DateTime, server_default=func.now(), onupdate=func.now())
     community = relationship("Community")
     house = relationship("House")
+    applicant = relationship("User")
